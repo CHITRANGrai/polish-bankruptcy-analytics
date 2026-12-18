@@ -87,7 +87,7 @@ function renderCharts(list) {
     const labels = [...map.keys()].sort();
     bandNode.dataset.field = "leverage_band";
     bandNode.dataset.axis = "y";
-    plot("bandChart", [{ type: "bar", orientation: "h", y: labels, x: labels.map((key) => rate(map.get(key))), marker: { color: "#B45309" }, hovertemplate: "%{y}<br>%{x:.1%}<extra></extra>" }], { title: "Bankruptcy rate by leverage", margin: { t: 36, r: 16, b: 48, l: 190 }, xaxis: { tickformat: ".0%" } });
+    plot("bandChart", [{ type: "bar", orientation: "h", y: labels, x: labels.map((key) => rate(map.get(key))), marker: { color: "#B45309" }, hovertemplate: "%{y}<br>%{x:.1%}<extra></extra>" }], { title: "Bankruptcy rate by leverage", margin: { t: 36, r: 16, b: 48, l: 210 }, xaxis: { tickformat: ".0%" } });
   }
   const ebitNode = document.getElementById("ebitChart");
   if (ebitNode) {
