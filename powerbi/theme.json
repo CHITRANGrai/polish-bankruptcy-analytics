@@ -1,0 +1,14 @@
+{
+  "name": "Chitrang Bankruptcy",
+  "dataColors": [
+    "#243B53",
+    "#B45309",
+    "#0F6E56",
+    "#9B2226",
+    "#1D4E89",
+    "#5C4D3C"
+  ],
+  "background": "#F5F7F8",
+  "foreground": "#1B242C",
+  "tableAccent": "#243B53"
+}

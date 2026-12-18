@@ -1,0 +1,49 @@
+table fact_statements
+
+	column statement_id
+		dataType: int64
+		sourceColumn: statement_id
+
+	column horizon
+		dataType: string
+		sourceColumn: horizon
+
+	column A2
+		dataType: double
+		sourceColumn: A2
+
+	column A7
+		dataType: double
+		sourceColumn: A7
+
+	column A1
+		dataType: double
+		sourceColumn: A1
+
+	column A10
+		dataType: double
+		sourceColumn: A10
+
+	column bankrupt
+		dataType: int64
+		sourceColumn: bankrupt
+
+	column leverage_band
+		dataType: string
+		sourceColumn: leverage_band
+
+	column high_leverage
+		dataType: int64
+		sourceColumn: high_leverage
+
+	partition fact_statements = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\polish-bankruptcy-analytics\\powerbi\\csv\\fact_statements.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
+
+	measure Statements = COUNTROWS(fact_statements)
+	measure Bankruptcy Rate = DIVIDE(CALCULATE(COUNTROWS(fact_statements), fact_statements[bankrupt] = 1), COUNTROWS(fact_statements))

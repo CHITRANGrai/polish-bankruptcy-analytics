@@ -1,0 +1,45 @@
+{
+  "rows": 43405,
+  "bankrupt": 2091,
+  "rate": 0.04817417348231771,
+  "near_rows": 5910,
+  "near_bankrupt": 410,
+  "near_rate": 0.06937394247038917,
+  "far_rows": 7027,
+  "far_bankrupt": 271,
+  "far_rate": 0.03856553294435748,
+  "leverage_bankrupt": 0.72476,
+  "leverage_ok": 0.435575,
+  "ebit_bankrupt": -0.07096,
+  "ebit_ok": 0.0617535,
+  "missing_cells": 41322,
+  "model_auc": 0.7965648720211828,
+  "model_holdout_rows": 1478,
+  "by_horizon": {
+    "1": {
+      "statements": 5910,
+      "bankrupt": 410,
+      "rate": 0.0694
+    },
+    "2": {
+      "statements": 9792,
+      "bankrupt": 515,
+      "rate": 0.0526
+    },
+    "3": {
+      "statements": 10503,
+      "bankrupt": 495,
+      "rate": 0.0471
+    },
+    "4": {
+      "statements": 10173,
+      "bankrupt": 400,
+      "rate": 0.0393
+    },
+    "5": {
+      "statements": 7027,
+      "bankrupt": 271,
+      "rate": 0.0386
+    }
+  }
+}

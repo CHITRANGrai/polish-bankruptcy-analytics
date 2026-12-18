@@ -1,0 +1,16 @@
+# Bankruptcy measures
+# Author: Chitrang
+
+Statements = COUNTROWS ( fact_statements )
+Bankrupt Firms = CALCULATE ( [Statements], fact_statements[bankrupt] = 1 )
+Bankruptcy Rate = DIVIDE ( [Bankrupt Firms], [Statements] )
+One Year Rate = CALCULATE ( [Bankruptcy Rate], fact_statements[horizon] = "1 year" )
+Five Year Rate = CALCULATE ( [Bankruptcy Rate], fact_statements[horizon] = "5 years" )
+Horizon Gap = [One Year Rate] - [Five Year Rate]
+Median Leverage = MEDIAN ( fact_statements[A2] )
+Median EBIT Margin = MEDIAN ( fact_statements[A7] )
+High Leverage Statements = CALCULATE ( [Statements], fact_statements[high_leverage] = 1 )
+High Leverage Rate = DIVIDE ( [High Leverage Statements], [Statements] )
+Share of Statements = DIVIDE ( [Statements], CALCULATE ( [Statements], ALLSELECTED ( fact_statements ) ) )
+Horizon Rank = RANKX ( ALLSELECTED ( dim_horizon ), [Bankruptcy Rate], , DESC, DENSE )
+Operating Firms = [Statements] - [Bankrupt Firms]

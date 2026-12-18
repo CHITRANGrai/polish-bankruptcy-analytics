@@ -1,0 +1,18 @@
+table dim_leverage
+
+	column band_key
+		dataType: int64
+		sourceColumn: band_key
+
+	column leverage_band
+		dataType: string
+		sourceColumn: leverage_band
+
+	partition dim_leverage = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\polish-bankruptcy-analytics\\powerbi\\csv\\dim_leverage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

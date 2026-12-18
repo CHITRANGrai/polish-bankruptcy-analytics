@@ -1,0 +1,7 @@
+relationship horizon
+	fromColumn: fact_statements.horizon
+	toColumn: dim_horizon.horizon
+
+relationship leverage
+	fromColumn: fact_statements.leverage_band
+	toColumn: dim_leverage.leverage_band

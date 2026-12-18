@@ -1,0 +1,7 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+
+ref table fact_statements
+ref table dim_horizon
+ref table dim_leverage

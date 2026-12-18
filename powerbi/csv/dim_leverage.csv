@@ -1,0 +1,5 @@
+band_key,leverage_band
+1,leverage 0.40 to 0.70
+2,leverage missing
+3,leverage over 0.70
+4,leverage under 0.40
