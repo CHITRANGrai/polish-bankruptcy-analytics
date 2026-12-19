@@ -1,0 +1,18 @@
+table 'Axis3'
+	lineageTag: c5776ca8-9e69-522f-ba46-7773f1c9455a
+
+	column 'EBIT sign'
+		dataType: string
+		lineageTag: f557ca2f-0928-5158-a3ac-8da31e888ba0
+		summarizeBy: none
+		sourceColumn: EBIT sign
+
+	partition 'Axis3' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\polish-bankruptcy-analytics\powerbi\Published\csv\Axis3.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"EBIT sign", type text}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,11 @@
+relationship e5958447-437e-55c8-80c2-fd7fafd424c5
+	fromColumn: Activity.'Horizon'
+	toColumn: Axis1.'Horizon'
+
+relationship 0d00eca3-9f4d-59c2-81f2-fc8c32aace9f
+	fromColumn: Activity.'Leverage band'
+	toColumn: Axis2.'Leverage band'
+
+relationship ddddab8d-39a7-5b4e-8844-a07acb43ddbc
+	fromColumn: Activity.'EBIT sign'
+	toColumn: Axis3.'EBIT sign'

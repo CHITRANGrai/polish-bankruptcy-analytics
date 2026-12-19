@@ -1,0 +1,18 @@
+table 'Axis1'
+	lineageTag: d073e653-5bd8-583a-9144-01a4fa94e9d3
+
+	column 'Horizon'
+		dataType: string
+		lineageTag: aa3bfc40-4591-523d-9888-a6ac2e9a641c
+		summarizeBy: none
+		sourceColumn: Horizon
+
+	partition 'Axis1' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\polish-bankruptcy-analytics\powerbi\Published\csv\Axis1.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Horizon", type text}}, "en-US")
+			in
+				Typed

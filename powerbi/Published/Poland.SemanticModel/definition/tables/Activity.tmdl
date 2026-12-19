@@ -1,0 +1,120 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Bankruptcy rate' = AVERAGE(Activity[Bankruptcy flag])
+		formatString: 0.00%
+		lineageTag: c1cbddf0-617d-523b-b7d8-cfd7e47e0751
+
+	measure 'Statements' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: ad046150-a5e6-5fd8-9342-a99233a33783
+
+	measure 'Positive labels' = SUM(Activity[Bankruptcy flag])
+		formatString: #,0
+		lineageTag: 573d71d0-af26-5254-bac0-e1405d30d353
+
+	measure 'Median leverage' = MEDIAN(Activity[Leverage])
+		formatString: 0.000
+		lineageTag: 660c8ac8-45b3-58bd-8c64-15de3ca103bc
+
+	measure 'Median EBIT ratio' = MEDIAN(Activity[EBIT ratio])
+		formatString: 0.000
+		lineageTag: c2af45e0-bb97-5313-80eb-c127d2e58b1f
+
+	measure 'Median net return' = MEDIAN(Activity[Net return])
+		formatString: 0.000
+		lineageTag: e84c98b6-aab4-5aee-81ab-bb47dfdac55f
+
+	measure 'Median equity ratio' = MEDIAN(Activity[Equity ratio])
+		formatString: 0.000
+		lineageTag: f2eb9028-1afd-5131-8f4a-20365e4a4311
+
+	measure 'High leverage share' = AVERAGE(Activity[High leverage])
+		formatString: 0.00%
+		lineageTag: 84d7f781-d4bd-5ec0-b9d5-1614f3bf26a4
+
+	measure 'High leverage rows' = SUM(Activity[High leverage])
+		formatString: #,0
+		lineageTag: 607569da-46d8-5ebf-aaf0-194c1ae3030d
+
+	measure 'Forecast samples' = DISTINCTCOUNT(Activity[Horizon])
+		formatString: #,0
+		lineageTag: 18132abf-cdbb-5025-85b5-a5b6af639f16
+
+	measure 'Minimum leverage' = MIN(Activity[Leverage])
+		formatString: 0.000
+		lineageTag: 1bc8d145-821e-5a6c-ba08-da0b17f33fca
+
+	measure 'Maximum leverage' = MAX(Activity[Leverage])
+		formatString: 0.000
+		lineageTag: 499d4f94-ad47-589a-9796-e887104c8329
+
+	column 'Statement'
+		dataType: int64
+		lineageTag: fecc63ca-37de-5f2d-a258-12e165c2aa23
+		summarizeBy: none
+		sourceColumn: Statement
+
+	column 'Horizon'
+		dataType: string
+		lineageTag: 32d65d0a-de85-57cc-bd23-83ff8a5392b3
+		summarizeBy: none
+		sourceColumn: Horizon
+
+	column 'Leverage band'
+		dataType: string
+		lineageTag: 16879ac2-8cac-5a7e-be5c-75ac7a106125
+		summarizeBy: none
+		sourceColumn: Leverage band
+
+	column 'EBIT sign'
+		dataType: string
+		lineageTag: 014e844d-f736-5601-bc95-dd4218e2b732
+		summarizeBy: none
+		sourceColumn: EBIT sign
+
+	column 'Leverage'
+		dataType: double
+		lineageTag: 08b4f488-cceb-59a1-ab41-4439b1bedc04
+		summarizeBy: none
+		sourceColumn: Leverage
+
+	column 'Net return'
+		dataType: double
+		lineageTag: 0a458a6f-0cf6-54fe-9ada-c6ad92172cf7
+		summarizeBy: none
+		sourceColumn: Net return
+
+	column 'EBIT ratio'
+		dataType: double
+		lineageTag: c1fd12a6-f201-57e2-a3d2-1dda22b9e4b7
+		summarizeBy: none
+		sourceColumn: EBIT ratio
+
+	column 'Equity ratio'
+		dataType: double
+		lineageTag: a5d633c4-4aea-5996-8131-fcdebf1f2b4b
+		summarizeBy: none
+		sourceColumn: Equity ratio
+
+	column 'Bankruptcy flag'
+		dataType: int64
+		lineageTag: 2c70db3d-9f30-557f-b6e0-8283ce1c9d33
+		summarizeBy: none
+		sourceColumn: Bankruptcy flag
+
+	column 'High leverage'
+		dataType: double
+		lineageTag: 5f2356e7-e725-5c6f-9d5b-b304483e26ae
+		summarizeBy: none
+		sourceColumn: High leverage
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\polish-bankruptcy-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Statement", Int64.Type}, {"Horizon", type text}, {"Leverage band", type text}, {"EBIT sign", type text}, {"Leverage", type number}, {"Net return", type number}, {"EBIT ratio", type number}, {"Equity ratio", type number}, {"Bankruptcy flag", Int64.Type}, {"High leverage", type number}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,70 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Statements], \"m2\", [Positive labels], \"m3\", [Median leverage], \"m4\", [Median EBIT ratio], \"m5\", [Median net return], \"m6\", [Median equity ratio], \"m7\", [High leverage share], \"m8\", [High leverage rows], \"m9\", [Forecast samples], \"m10\", [Minimum leverage], \"m11\", [Maximum leverage]))",
+    "expected": [
+      0.04817417348231771,
+      43405.0,
+      2091.0,
+      0.4719,
+      0.059634,
+      0.04966,
+      0.50597,
+      0.23794271493421204,
+      10326.0,
+      5.0,
+      -430.87,
+      480.96
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Statements], \"m2\", [Positive labels], \"m3\", [Median leverage], \"m4\", [Median EBIT ratio], \"m5\", [Median net return], \"m6\", [Median equity ratio], \"m7\", [High leverage share], \"m8\", [High leverage rows], \"m9\", [Forecast samples], \"m10\", [Minimum leverage], \"m11\", [Maximum leverage]), Axis1[Horizon] = \"3 years\")",
+    "expected": [
+      0.04712939160239932,
+      10503.0,
+      495.0,
+      0.46414,
+      0.050945,
+      0.043034,
+      0.5155,
+      0.23916976102066076,
+      2512.0,
+      1.0,
+      0.0,
+      480.73
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Statements], \"m2\", [Positive labels], \"m3\", [Median leverage], \"m4\", [Median EBIT ratio], \"m5\", [Median net return], \"m6\", [Median equity ratio], \"m7\", [High leverage share], \"m8\", [High leverage rows], \"m9\", [Forecast samples], \"m10\", [Minimum leverage], \"m11\", [Maximum leverage]), Axis2[Leverage band] = \"0 to 0.40\")",
+    "expected": [
+      0.023837634227244615,
+      17787.0,
+      424.0,
+      0.22854,
+      0.10295,
+      0.086683,
+      0.74832,
+      0.0,
+      0.0,
+      5.0,
+      0.0,
+      0.4
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Statements], \"m2\", [Positive labels], \"m3\", [Median leverage], \"m4\", [Median EBIT ratio], \"m5\", [Median net return], \"m6\", [Median equity ratio], \"m7\", [High leverage share], \"m8\", [High leverage rows], \"m9\", [Forecast samples], \"m10\", [Minimum leverage], \"m11\", [Maximum leverage]), Axis3[EBIT sign] = \"Zero or positive\")",
+    "expected": [
+      0.03351824817518248,
+      34250.0,
+      1148.0,
+      0.43703000000000003,
+      0.0912175,
+      0.077571,
+      0.54089,
+      0.17813138686131386,
+      6101.0,
+      5.0,
+      -72.162,
+      480.96
+    ]
+  }
+]
